@@ -80,33 +80,33 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
           ))}
         </div>
       )}
+
+      {seriesPosts.length > 1 && (
+        <details class="!mt-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 px-4 py-3 text-sm">
+          <summary class="cursor-pointer font-medium text-[var(--text-primary)] select-none">
+            시리즈 목록: {post.data.series} ({seriesPosts.length}편)
+          </summary>
+          <ol class="mt-3 space-y-1.5 border-t border-[var(--border-hairline)] pt-3 text-xs">
+            {seriesPosts.map((sp, idx) => (
+              <li class="flex items-baseline gap-2">
+                <span class="font-mono text-[var(--text-tertiary)] w-5 shrink-0">{idx + 1}.</span>
+                {sp.id === post.id ? (
+                  <span class="font-semibold text-[var(--accent-primary)]">{sp.data.title} (현재 글)</span>
+                ) : (
+                  <a href={`/blog/${sp.id}`} class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline">
+                    {sp.data.title}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </header>
 
-    {seriesPosts.length > 1 && (
-      <details class="my-6 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 px-4 py-3 text-sm">
-        <summary class="cursor-pointer font-medium text-[var(--text-primary)] select-none">
-          시리즈 목록: {post.data.series} ({seriesPosts.length}편)
-        </summary>
-        <ol class="mt-3 space-y-1.5 border-t border-[var(--border-hairline)] pt-3 text-xs">
-          {seriesPosts.map((sp, idx) => (
-            <li class="flex items-baseline gap-2">
-              <span class="font-mono text-[var(--text-tertiary)] w-5 shrink-0">{idx + 1}.</span>
-              {sp.id === post.id ? (
-                <span class="font-semibold text-[var(--accent-primary)]">{sp.data.title} (현재 글)</span>
-              ) : (
-                <a href={`/blog/${sp.id}`} class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline">
-                  {sp.data.title}
-                </a>
-              )}
-            </li>
-          ))}
-        </ol>
-      </details>
-    )}
-
-    <div class="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <div class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-9 min-w-0">
-        <div class="prose prose-slate dark:prose-invert max-w-none">
+        <div class="prose prose-slate dark:prose-invert max-w-none [&>:first-child]:mt-0">
           <Content />
         </div>
       </div>

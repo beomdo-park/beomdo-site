@@ -277,6 +277,18 @@ html.dark .astro-code span {
   background-color: #FFFFFF;
 }
 
+/* Quiet in-text link (class="link-quiet"): grey like body text instead of the accent blue */
+.prose a.link-quiet {
+  color: var(--text-secondary);
+  font-weight: inherit;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.prose a.link-quiet:hover {
+  color: var(--text-primary);
+}
+
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
