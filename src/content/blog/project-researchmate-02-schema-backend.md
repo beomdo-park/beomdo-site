@@ -34,6 +34,96 @@ heroImage: /blog-assets/project-researchmate-02-schema-backend/request.svg
 > [!TIP] 지난 글
 > [1주차: 연구 검증 플랫폼 설계](/blog/project-researchmate-01-design-first/)
 
+## 먼저 알아 둘 용어
+
+본문에 DB와 백엔드 용어가 많이 나와서 먼저 정리합니다. 아는 내용이면 1절로 넘어가도 됩니다.
+
+### DDL
+
+SQL은 하는 일에 따라 나눠 부릅니다. 구조를 만드는 문장이 DDL(Data Definition Language)입니다. 만들어진 테이블에 행을 넣고 고치는 문장은 DML(Data Manipulation Language)이라고 부릅니다.
+
+| 구분 | 하는 일 | 대표 문장 |
+| --- | --- | --- |
+| DDL | 테이블, 뷰, 트리거 같은 구조를 만들고 바꿈 | `CREATE`, `ALTER`, `DROP` |
+| DML | 행을 넣고 고치고 지우고 읽음 | `INSERT`, `UPDATE`, `DELETE`, `SELECT` |
+
+지난주에 검증했다고 한 설계 DDL은 이런 문장을 모아 둔 파일 하나입니다. 이 파일을 빈 데이터베이스에 실행하면 테이블 35개, 뷰 18개, 트리거 42개가 만들어집니다. 이렇게 만들어진 구조 전체를 스키마라고 부릅니다. MariaDB에서는 스키마와 데이터베이스가 같은 말입니다.
+
+아래는 5절에 나오는 정책 테이블의 DDL을 줄여 옮긴 것입니다. 뒤에 나올 용어가 거의 다 들어 있습니다.
+
+```sql
+CREATE TABLE IF NOT EXISTS project_policy (
+  policy_id        BIGINT        NOT NULL AUTO_INCREMENT,
+  project_id       BIGINT        NOT NULL,
+  version_no       INT           NOT NULL,
+  cost_cap         DECIMAL(12,2) NOT NULL,   -- 비용 상한. 비워 둘 수 없음
+  max_iterations   INT           NOT NULL,
+  policy_state     VARCHAR(10)   NOT NULL DEFAULT 'draft',
+  -- (열과 제약 일부 생략)
+  CONSTRAINT pk_project_policy PRIMARY KEY (policy_id),
+  CONSTRAINT fk_policy_project FOREIGN KEY (project_id)
+    REFERENCES project (project_id),
+  CONSTRAINT uq_policy_version UNIQUE (project_id, version_no),
+  CONSTRAINT chk_policy_cost_cap CHECK (cost_cap > 0)
+);
+
+CREATE OR REPLACE TRIGGER trg_policy_bu
+  BEFORE UPDATE ON project_policy FOR EACH ROW
+BEGIN
+  IF OLD.policy_state = 'confirmed' THEN
+    CALL p_reject('H1', '확정된 정책 판본은 변경할 수 없습니다. 새 판본을 만드세요');
+  END IF;
+END
+```
+
+트리거 안의 `p_reject`는 `H1: 문구` 꼴의 오류를 내는 프로시저입니다. 3절에서 백엔드가 이 오류를 받아 API 응답으로 옮깁니다.
+
+### 스키마를 이루는 것
+
+| 용어 | 뜻 | 위 예시에서 |
+| --- | --- | --- |
+| 제약 | 열에 들어갈 수 있는 값을 DB가 제한하는 규칙 | `CONSTRAINT`로 시작하는 줄 |
+| NOT NULL | 값을 비워 둘 수 없음 | `cost_cap` 없이는 행을 넣을 수 없음 |
+| CHECK | 조건식을 만족해야 함 | `cost_cap > 0` |
+| 기본 키 | 행 하나를 가리키는 값 | `policy_id` |
+| 유일 키 | 겹치면 안 되는 값의 조합 | 한 프로젝트에 같은 판본 번호가 둘일 수 없음 |
+| 외래 키 | 다른 테이블에 실제로 있는 값만 넣을 수 있음 | 없는 프로젝트의 정책은 만들 수 없음 |
+| 트리거 | 행을 넣거나 고치거나 지울 때 DB가 자동으로 실행하는 코드. 오류를 내면 그 변경이 취소됨 | `trg_policy_bu` |
+| 뷰 | 이름을 붙여 저장한 SELECT. 테이블처럼 조회하지만 읽을 때마다 계산함 | 예시에는 없음. 4절의 `v_gate_status` |
+| 생성 열 | 다른 열의 값으로 계산해 채우는 열 | 예시에는 없음. 2절의 `project_code` |
+| NULL | 값이 없다는 표시. 0이나 빈 문자열과 다름 | 예시에는 없음. 2절에서 유일 키와 함께 나옴 |
+
+### 실행할 때의 동작
+
+| 용어 | 뜻 | 이 글에서 |
+| --- | --- | --- |
+| 트랜잭션 | 여러 SQL을 하나로 묶은 단위. 전부 반영하거나(커밋) 전부 취소함(롤백) | 요청 하나가 트랜잭션 하나. 거부된 요청은 아무 행도 남기지 않음 |
+| 격리 수준 | 동시에 도는 트랜잭션이 서로의 변경을 언제부터 보는지 정하는 설정 | 4절에서 READ COMMITTED로 바꿈 |
+| 정렬 규칙 | collation. 문자열을 비교하고 정렬하는 기준. 이름 끝의 ai는 강세 부호를, ci는 대소문자를 구분하지 않는다는 뜻 | 4절의 ERROR 1267 |
+| 엄격 모드 | 잘못된 값을 경고만 하고 넣는 대신 오류로 거부하는 설정 | 4절의 `STRICT_TRANS_TABLES` |
+
+격리 수준 가운데 READ COMMITTED는 문장을 실행할 때마다 그때까지 커밋된 값을 읽습니다. REPEATABLE READ는 트랜잭션이 처음 읽은 시점의 값을 끝까지 봅니다.
+
+### 백엔드 쪽
+
+| 용어 | 뜻 | 이 글에서 |
+| --- | --- | --- |
+| API | 프로그램이 다른 프로그램에 일을 시키는 창구. 여기서는 HTTP 주소로 요청을 보내고 JSON으로 답을 받음 | `POST /api/projects`로 프로젝트 생성 |
+| 라우터 | 주소마다 어떤 함수가 처리할지 이어 주는 부분 | `routers/projects.py` |
+| 상태 코드 | HTTP 응답에 붙는 세 자리 숫자. 200 성공, 403 권한 없음, 409 지금 상태와 충돌, 422 값이 잘못됨 | 3절의 오류 변환 표 |
+| JWT | 로그인하면 받는 서명된 토큰. 이후 요청에 붙여 보내면 서버가 누구인지 확인함 | 로그인 |
+| ORM | 테이블을 코드의 객체로 다루게 해 주는 도구 | 쓰지 않고 SQL을 직접 씀 |
+
+### 이 프로젝트에서 쓰는 말
+
+| 용어 | 뜻 |
+| --- | --- |
+| PI | 연구책임자. 승인과 반려를 결정하는 역할 |
+| 게이트 | 조건을 못 채우면 다음 단계로 갈 수 없는 지점. G0부터 G11까지 열두 개 |
+| 정책 | 프로젝트마다 정하는 비용 상한, 최대 반복 횟수, 민감 여부, 쓸 모델 후보 |
+| 판본 | 버전. 확정한 것은 고치지 않고 새 번호로 하나 더 만듦 |
+| 레일 | 프로젝트가 다섯 단계 가운데 어디까지 왔는지 보여 주는 진행 표시 |
+
 ## 1. 지난주에 남긴 것
 
 지난 글 끝에 캔버스와 설계 문서가 어긋난 곳을 적어 두었습니다. 구현을 시작하려면 먼저 정해야 해서 이렇게 정리했습니다.
