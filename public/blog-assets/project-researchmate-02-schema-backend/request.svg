@@ -14,7 +14,7 @@
 
   <!-- entries -->
   <rect x="24" y="58" width="156" height="44" rx="6" fill="#fafafa" stroke="#d4d4d4"/>
-  <text x="102" y="85" font-size="14" font-weight="600" fill="#171717" text-anchor="middle">명령줄</text>
+  <text x="102" y="85" font-size="14" font-weight="600" fill="#171717" text-anchor="middle">CLI</text>
   <rect x="196" y="58" width="156" height="44" rx="6" fill="#fafafa" stroke="#d4d4d4"/>
   <text x="274" y="85" font-size="14" font-weight="600" fill="#171717" text-anchor="middle">HTTP 요청</text>
   <path d="M102 102 V128" fill="none" stroke="#171717" stroke-width="1.3" marker-end="url(#ab)"/>
@@ -29,7 +29,7 @@
   <!-- transaction -->
   <rect x="24" y="214" width="328" height="60" rx="6" fill="#eef5ff" stroke="#0070f3" stroke-width="1.5"/>
   <text x="188" y="239" font-size="14" font-weight="600" fill="#0b4fa8" text-anchor="middle">요청 하나에 트랜잭션 하나</text>
-  <text x="188" y="260" font-size="12.5" fill="#0b4fa8" text-anchor="middle">이름 붙은 매개변수로 SQL 실행</text>
+  <text x="188" y="260" font-size="12.5" fill="#0b4fa8" text-anchor="middle">트랜잭션 안에서 SQL 실행</text>
   <path d="M352 244 H428" fill="none" stroke="#171717" stroke-width="1.3" marker-end="url(#ab)"/>
 
   <!-- database -->
@@ -38,14 +38,14 @@
   <line x1="448" y1="104" x2="678" y2="104" stroke="#ebebeb"/>
   <text x="563" y="136" font-size="13.5" fill="#4d4d4d" text-anchor="middle">테이블 35개, 뷰 18개</text>
   <text x="563" y="164" font-size="13.5" fill="#4d4d4d" text-anchor="middle">트리거 42개</text>
-  <text x="563" y="192" font-size="13.5" fill="#4d4d4d" text-anchor="middle">CHECK, NOT NULL, 유일 키</text>
+  <text x="563" y="192" font-size="13.5" fill="#4d4d4d" text-anchor="middle">CHECK, NOT NULL, 유니크 키</text>
   <text x="563" y="240" font-size="12.5" fill="#666666" text-anchor="middle">규칙은 여기서 강제</text>
 
   <!-- accepted path -->
   <path d="M500 274 V330 H262" fill="none" stroke="#171717" stroke-width="1.3" marker-end="url(#ab)"/>
   <text x="380" y="322" font-size="12.5" fill="#4d4d4d" text-anchor="middle">통과하면 커밋</text>
   <rect x="24" y="308" width="236" height="44" rx="6" fill="#fafafa" stroke="#d4d4d4"/>
-  <text x="142" y="335" font-size="14" font-weight="600" fill="#171717" text-anchor="middle">결과 응답</text>
+  <text x="142" y="335" font-size="14" font-weight="600" fill="#171717" text-anchor="middle">성공 응답</text>
 
   <!-- refused path -->
   <path d="M630 274 V424 H570" fill="none" stroke="#d92d20" stroke-width="1.5" marker-end="url(#ar)"/>

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" width="720" height="286" font-family="Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
-  <title>열린 게이트 이벤트가 하나만 남게 한 방법</title>
+  <title>열린 게이트 이벤트를 하나로 제한한 방법</title>
   <rect x="0" y="0" width="720" height="286" fill="#ffffff"/>
   <rect x="0.5" y="0.5" width="719" height="285" fill="none" stroke="#ebebeb"/>
-  <text x="24" y="34" font-size="16" font-weight="700" fill="#171717">열린 게이트 이벤트가 하나만 남게 한 방법</text>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#171717">열린 게이트 이벤트를 하나로 제한한 방법</text>
 
   <!-- left: design -->
-  <text x="24" y="66" font-size="13" font-weight="700" fill="#171717">설계: 막는 키가 없음</text>
+  <text x="24" y="66" font-size="13" font-weight="700" fill="#171717">수정 전: 막는 키 없음</text>
   <text x="40" y="96" font-size="12" font-weight="600" fill="#666666">게이트</text>
   <text x="110" y="96" font-size="12" font-weight="600" fill="#666666">대상</text>
   <text x="230" y="96" font-size="12" font-weight="600" fill="#666666">상태</text>
@@ -18,12 +18,12 @@
   <text x="40" y="178" font-size="13" fill="#171717">G7</text>
   <text x="110" y="178" font-size="13" fill="#171717">project:1</text>
   <text x="230" y="178" font-size="13" fill="#171717">열림 (요청 B)</text>
-  <text x="177" y="218" font-size="13" font-weight="600" fill="#d92d20" text-anchor="middle">같은 게이트의 열린 행이 둘</text>
+  <text x="177" y="218" font-size="13" font-weight="600" fill="#d92d20" text-anchor="middle">같은 게이트에 열린 행이 둘</text>
 
   <line x1="348" y1="56" x2="348" y2="270" stroke="#ebebeb"/>
 
   <!-- right: fixed -->
-  <text x="366" y="66" font-size="13" font-weight="700" fill="#171717">고친 뒤: open_marker와 유일 키</text>
+  <text x="366" y="66" font-size="13" font-weight="700" fill="#171717">수정 후: open_marker와 유니크 키</text>
   <text x="382" y="96" font-size="12" font-weight="600" fill="#666666">게이트</text>
   <text x="442" y="96" font-size="12" font-weight="600" fill="#666666">대상</text>
   <text x="532" y="96" font-size="12" font-weight="600" fill="#666666">상태</text>
@@ -44,5 +44,5 @@
   <text x="442" y="220" font-size="13" fill="#9a9a9a">project:1</text>
   <text x="532" y="220" font-size="13" fill="#9a9a9a">열림</text>
   <text x="604" y="220" font-size="13" fill="#9a9a9a" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">1</text>
-  <text x="531" y="258" font-size="13" font-weight="600" fill="#d92d20" text-anchor="middle">같은 값의 둘째 행은 거부 (ERROR 1062)</text>
+  <text x="531" y="258" font-size="13" font-weight="600" fill="#d92d20" text-anchor="middle">같은 값의 중복 행은 거부 (ERROR 1062)</text>
 </svg>

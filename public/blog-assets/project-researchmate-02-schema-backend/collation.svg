@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272" font-family="Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
-  <title>ERROR 1267이 난 비교와 고친 뒤의 비교</title>
+  <title>collation이 다를 때와 같을 때의 비교</title>
   <rect x="0" y="0" width="720" height="272" fill="#ffffff"/>
   <rect x="0.5" y="0.5" width="719" height="271" fill="none" stroke="#ebebeb"/>
-  <text x="24" y="34" font-size="16" font-weight="700" fill="#171717">ERROR 1267이 난 비교와 고친 뒤의 비교</text>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#171717">collation이 다를 때와 같을 때의 비교</text>
 
-  <text x="24" y="66" font-size="13" font-weight="700" fill="#171717">고치기 전</text>
+  <text x="24" y="66" font-size="13" font-weight="700" fill="#171717">수정 전</text>
   <rect x="24" y="78" width="324" height="56" rx="6" fill="#fafafa" stroke="#d4d4d4"/>
-  <text x="186" y="101" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">뷰 v_gate_status의 gate_code 열</text>
+  <text x="186" y="101" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">뷰 v_gate_status의 gate_code 컬럼</text>
   <text x="186" y="121" font-size="12" fill="#4d4d4d" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">utf8mb4_uca1400_ai_ci</text>
   <text x="186" y="156" font-size="16" font-weight="700" fill="#d92d20" text-anchor="middle">=</text>
   <rect x="24" y="166" width="324" height="56" rx="6" fill="#fff5f4" stroke="#d92d20" stroke-width="1.5"/>
-  <text x="186" y="189" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">연결이 보낸 값 'G1'</text>
+  <text x="186" y="189" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">세션이 보낸 값 'G1'</text>
   <text x="186" y="209" font-size="12" font-weight="600" fill="#d92d20" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">utf8mb4_unicode_ci</text>
-  <text x="186" y="248" font-size="13" font-weight="600" fill="#d92d20" text-anchor="middle">정렬 규칙이 달라 비교 거부 (ERROR 1267)</text>
+  <text x="186" y="248" font-size="13" font-weight="600" fill="#d92d20" text-anchor="middle">collation이 달라 비교 거부 (ERROR 1267)</text>
 
   <line x1="360" y1="56" x2="360" y2="256" stroke="#ebebeb"/>
 
-  <text x="372" y="66" font-size="13" font-weight="700" fill="#171717">고친 뒤</text>
+  <text x="372" y="66" font-size="13" font-weight="700" fill="#171717">수정 후</text>
   <rect x="372" y="78" width="324" height="56" rx="6" fill="#fafafa" stroke="#d4d4d4"/>
-  <text x="534" y="101" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">뷰 v_gate_status의 gate_code 열</text>
+  <text x="534" y="101" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">뷰 v_gate_status의 gate_code 컬럼</text>
   <text x="534" y="121" font-size="12" fill="#4d4d4d" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">utf8mb4_uca1400_ai_ci</text>
   <text x="534" y="156" font-size="16" font-weight="700" fill="#0b4fa8" text-anchor="middle">=</text>
   <rect x="372" y="166" width="324" height="56" rx="6" fill="#eef5ff" stroke="#0070f3" stroke-width="1.5"/>
-  <text x="534" y="189" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">연결이 보낸 값 'G1'</text>
+  <text x="534" y="189" font-size="13.5" font-weight="600" fill="#171717" text-anchor="middle">세션이 보낸 값 'G1'</text>
   <text x="534" y="209" font-size="12" font-weight="600" fill="#0b4fa8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">utf8mb4_uca1400_ai_ci</text>
-  <text x="534" y="248" font-size="13" font-weight="600" fill="#0b4fa8" text-anchor="middle">정렬 규칙이 같아 비교됨</text>
+  <text x="534" y="248" font-size="13" font-weight="600" fill="#0b4fa8" text-anchor="middle">collation이 같아 비교 통과</text>
 </svg>
