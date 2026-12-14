@@ -8,6 +8,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkCallouts from './src/plugins/remark-callouts.mjs';
 import rehypeGifFrames from './src/plugins/rehype-gif-frames.mjs';
+import rehypePostMedia from './src/plugins/rehype-post-media.mjs';
 
 const SITE_URL = process.env.SITE_URL || 'https://beomdo-site.pbeomdo.workers.dev';
 
@@ -24,7 +25,7 @@ export default defineConfig({
     react(),
     mdx({
       remarkPlugins: [remarkMath, remarkCallouts],
-      rehypePlugins: [[rehypeKatex, { strict: false }], rehypeGifFrames],
+      rehypePlugins: [[rehypeKatex, { strict: false }], rehypeGifFrames, rehypePostMedia],
     }),
     sitemap({
       filter: (page) => !page.includes('/api/'),
@@ -32,7 +33,7 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkMath, remarkCallouts],
-    rehypePlugins: [[rehypeKatex, { strict: false }], rehypeGifFrames],
+    rehypePlugins: [[rehypeKatex, { strict: false }], rehypeGifFrames, rehypePostMedia],
     shikiConfig: {
       themes: {
         light: 'github-light',

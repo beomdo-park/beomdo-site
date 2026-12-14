@@ -23,6 +23,7 @@
     "@astrojs/sitemap": "^3.4.0",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.1.0",
+    "asciinema-player": "3.19.0",
     "astro": "^5.13.0",
     "js-yaml": "^4.1.0",
     "katex": "^0.16.22",

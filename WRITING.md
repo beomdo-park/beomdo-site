@@ -28,6 +28,16 @@ pnpm publish:post qenvs-drag-pulse
 - **시리즈 묶기**: frontmatter에 `series: "ROQET"`, `seriesOrder: 9`를 넣으면 시리즈 필터와 본문 상단 시리즈 목차가 자동 생성됩니다.
 - **코드 블록**: Shiki 다크/라이트 자동 테마 + 우측 상단 원클릭 `Copy` 버튼 자동 생성.
 
+### 글에 넣는 시각자료 (이미지 문법 그대로, `src/plugins/rehype-post-media.mjs`)
+- **동영상**: `![설명](/blog-assets/<slug>/demo.mp4)` (`.webm`도 됨). GIF처럼 소리 없이 자동 재생, 반복합니다. GIF보다 훨씬 가볍게 만들려면
+  `ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 23 demo.mp4`
+- **터미널 녹화**: `asciinema rec run.cast`로 녹화한 파일을 `![설명](/blog-assets/<slug>/run.cast)`로 넣습니다. 화면에 보이면 한 번 재생하고 마지막 출력에서 멈춥니다(글자 선택, 복사 가능). 녹화 창 높이가 그대로 플레이어 높이가 되니 출력에 맞는 크기로 녹화합니다.
+- **전후 비교 슬라이더**: 크기가 같은 두 그림을 한 줄에 쓰고 둘 다 제목을 `"compare"`로 둡니다. 앞이 왼쪽(전), 뒤가 오른쪽(후)이고 각 설명이 라벨이 됩니다.
+  `![수정 전](/blog-assets/<slug>/before.png "compare") ![수정 후](/blog-assets/<slug>/after.png "compare")`
+- **데이터 차트**: `scripts/blog_chart.py`(matplotlib 공통 스타일: 720 폭 SVG, 흰 배경, 색맹 검증 팔레트, 글자는 SVG 텍스트)로 그려 `public/blog-assets/<slug>/`에 저장하고 그림처럼 넣습니다. 사용법은 파일 맨 위에 있습니다.
+- **참고 자료**: 글 끝에 `## 참고 자료`(또는 `## References`)를 두면 작게 접힌 상자가 되고, 누르면 펼쳐집니다. 그 아래 다음 `##` 전까지가 상자 안에 들어갑니다. 각주는 쓰지 않습니다.
+- **그림 출처**: 외부에서 가져온 그림에만 설명 끝에 `(출처: 사이트 이름, 링크)`를 붙입니다. 직접 만든 그림에는 붙이지 않습니다.
+
 ---
 
 ## 2. Python 실행 & 그래프 생성이 필요한 실험 글 (Quarto 연동)

@@ -21,7 +21,8 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 4)
   .map((post) => {
-    const firstImg = (post.body ?? '').match(/!\[[^\]]*\]\((\/blog-assets\/[^)]+)\)/)?.[1];
+    // First still image only: skip videos and terminal recordings, and drop an image title such as "compare".
+    const firstImg = (post.body ?? '').match(/!\[[^\]]*\]\((\/blog-assets\/[^)\s]+\.(?:png|jpe?g|gif|svg|webp|avif))(?:\s+\"[^\"]*\")?\)/i)?.[1];
     return {
       ...post,
       thumbnail: post.data.heroImage || firstImg,

@@ -18,7 +18,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 const items: BlogCardItem[] = posts.map((post) => {
   const body = post.body ?? '';
   const words = body.split(/\s+/).filter(Boolean).length;
-  const firstImgMatch = body.match(/!\[[^\]]*\]\((\/blog-assets\/[^)]+)\)/);
+  // First still image only: skip videos and terminal recordings, and drop an image title such as "compare".
+  const firstImgMatch = body.match(/!\[[^\]]*\]\((\/blog-assets\/[^)\s]+\.(?:png|jpe?g|gif|svg|webp|avif))(?:\s+\"[^\"]*\")?\)/i);
   const thumbnail = post.data.heroImage || firstImgMatch?.[1];
   return {
     id: post.id,

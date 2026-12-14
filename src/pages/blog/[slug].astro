@@ -314,5 +314,78 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       });
       show(0);
     });
+
+    // 5. Post videos (.mp4/.webm, from src/plugins/rehype-post-media.mjs) play muted like a GIF.
+    //    If the browser refuses autoplay, show the controls rather than leaving a still frame. Other rejections
+    //    (a load still in progress, a slow network) are not a refusal, and the autoplay attribute keeps trying.
+    document.querySelectorAll('.prose video.post-video').forEach((video) => {
+      video.play()?.catch((e) => { if (e?.name === 'NotAllowedError') video.controls = true; });
+    });
+
+    // 6. Before/after slider (two images titled "compare"). Dragging sideways moves the divider; vertical
+    //    swipes still scroll the page (touch-action: pan-y in CSS). A hidden range input keeps it keyboard usable.
+    document.querySelectorAll('.prose [data-compare]').forEach((box) => {
+      const range = document.createElement('input');
+      range.type = 'range';
+      range.min = '0';
+      range.max = '100';
+      range.value = '50';
+      range.className = 'compare-range';
+      range.setAttribute('aria-label', '전후 비교 위치');
+      const handle = document.createElement('span');
+      handle.className = 'compare-handle';
+      handle.setAttribute('aria-hidden', 'true');
+      box.append(handle, range);
+      const set = (pct) => {
+        range.value = String(Math.round(Math.min(100, Math.max(0, pct))));
+        box.style.setProperty('--pos', `${range.value}%`);
+      };
+      const fromPointer = (e) => {
+        const r = box.getBoundingClientRect();
+        set(((e.clientX - r.left) / r.width) * 100);
+      };
+      range.addEventListener('input', () => set(Number(range.value)));
+      box.addEventListener('dragstart', (e) => e.preventDefault());
+      box.addEventListener('pointerdown', (e) => {
+        box.setPointerCapture(e.pointerId);
+        box.dataset.dragging = '';
+        fromPointer(e);
+      });
+      box.addEventListener('pointermove', (e) => { if ('dragging' in box.dataset) fromPointer(e); });
+      box.addEventListener('pointerup', (e) => {
+        if ('dragging' in box.dataset) fromPointer(e);
+        delete box.dataset.dragging;
+      });
+      box.addEventListener('pointercancel', () => { delete box.dataset.dragging; });
+      set(50);
+    });
+  </script>
+
+  <script>
+    // 7. Terminal recordings (.cast, from src/plugins/rehype-post-media.mjs). The player code and its CSS load only
+    //    on pages that have one; each recording starts once it is in view and stops at the end so the output stays.
+    const casts = Array.from(document.querySelectorAll<HTMLElement>('.cast-player[data-cast]'));
+    if (casts.length) {
+      const [{ create }] = await Promise.all([
+        import('asciinema-player'),
+        import('asciinema-player/dist/bundle/asciinema-player.css'),
+      ]);
+      for (const el of casts) {
+        el.textContent = '';
+        const player = create(el.dataset.cast!, el, {
+          fit: 'width',
+          idleTimeLimit: 1.5,
+          controls: 'auto',
+          terminalFontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+        });
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            player.play();
+          }
+        }, { threshold: 0.4 });
+        io.observe(el);
+      }
+    }
   </script>
 </BaseLayout>

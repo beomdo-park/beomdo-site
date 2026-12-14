@@ -386,6 +386,198 @@ html.dark .astro-code span {
   background-color: var(--text-primary);
 }
 
+/* Post video (.mp4/.webm via src/plugins/rehype-post-media.mjs): sits like an image */
+.prose video.post-video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75em auto 0.5em;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-hairline);
+  background-color: #FFFFFF;
+}
+
+/* Terminal recording (.cast): asciinema-player fills the column */
+.cast-player {
+  display: block;
+  margin: 1.75em 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Before/after slider: the second image is clipped from the left edge up to the divider */
+.compare {
+  --pos: 50%;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.75em auto;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.prose .compare img {
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose .compare .compare-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 0 0 var(--pos));
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  transform: translateX(-1px);
+  background-color: #18181B;
+  pointer-events: none;
+}
+
+.compare-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px solid #E4E4E7;
+  background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.compare-label {
+  position: absolute;
+  top: 0.55rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 9999px;
+  background-color: rgba(24, 24, 27, 0.72);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+.compare-label-before { left: 0.55rem; }
+.compare-label-after { right: 0.55rem; }
+
+.compare-range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.compare:has(.compare-range:focus-visible) {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* "## 참고 자료" folded closed into a small, quiet block at the end of a post */
+.prose details.post-refs {
+  margin-top: 3rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.prose details.post-refs > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.prose details.post-refs > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.post-refs > summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+
+.prose details.post-refs > summary h2::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.prose details.post-refs[open] > summary h2::before {
+  transform: rotate(45deg);
+}
+
+.prose details.post-refs > summary:hover h2 {
+  color: var(--text-primary);
+}
+
+.post-refs-count {
+  padding: 0 0.45rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.post-refs-count:empty {
+  display: none;
+}
+
+.prose .post-refs-body {
+  margin-top: 0.6rem;
+}
+
+.prose .post-refs-body :where(ol, ul) {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.prose .post-refs-body li {
+  margin: 0.25rem 0;
+  line-height: 1.65;
+}
+
+.prose .post-refs-body a {
+  color: var(--text-secondary);
+  font-weight: inherit;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.prose .post-refs-body a:hover {
+  color: var(--text-primary);
+}
+
 /* Quiet in-text link (class="link-quiet"): grey like body text instead of the accent blue */
 .prose a.link-quiet {
   color: var(--text-secondary);
