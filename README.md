@@ -6,6 +6,7 @@
 - **라이브 사이트**: https://beomdo-site.pbeomdo.workers.dev (`KO`) · https://beomdo-site.pbeomdo.workers.dev/en/ (`EN`)
 - **글쓰기 가이드**: [`WRITING.md`](./WRITING.md) (Markdown & Quarto `.qmd` 실행형 글쓰기 도구 안내)
 - **디자인 지침**: [`DESIGN.md`](./DESIGN.md) (`getdesign.md` 형식 모노크롬·CJK 타이포그래피 스펙)
+- **에이전트 안내**: [`AGENTS.md`](./AGENTS.md) (빌드와 배포, 글쓰기, 그림, 사이트 데이터 규칙)
 
 ---
 
