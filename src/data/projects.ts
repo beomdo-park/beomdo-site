@@ -108,42 +108,6 @@ export const PROJECTS: ProjectItem[] = [
     relatedBlogPrefix: 'project-roqet-',
   },
   {
-    slug: 'kaggle-vqcc',
-    name: 'Kaggle VQCC',
-    period: '2026.10 – Present',
-    statusKo: '대회 진행 중',
-    statusEn: 'Active Competition',
-    featured: false,
-    tagline: {
-      ko: 'Google Quantum AI Verifiable Quantum Circuit Compilation 자동 합성·검증 파이프라인',
-      en: 'Automated circuit synthesis and verifier-closed optimization for Google Quantum AI Kaggle challenge',
-    },
-    summary: {
-      ko: '엄격한 유니터리 오차 허용치 아래 Clifford+T 게이트 수와 회로 깊이를 최소화하기 위한 검증기 폐루프(verifier-in-the-loop) 자동 회로 최적화 파이프라인을 구축했습니다.',
-      en: 'High-throughput automated search and mathematical synthesis pipeline targeting minimal T-count and Clifford+T depth under strict unitary verification tolerances.',
-    },
-    problem: {
-      ko: '임의의 다중 큐비트 유니터리 연산을 내결함 게이트 집합으로 컴파일할 때 근사 충실도와 비-Clifford 게이트 비용 사이의 극한 균형을 맞춰야 합니다.',
-      en: 'Compiling multi-qubit unitaries into fault-tolerant gate sets requires balancing approximation fidelity against non-Clifford gate cost.',
-    },
-    architecture: {
-      ko: [
-        '공식 채점 검증기와 동일한 연산자 노름 오차·게이트 수 검사를 통과한 후보만 채택하는 결정론적 폐루프 하네스.',
-        '해석적 분해(Cartan/Solovay-Kitaev)와 국소 템플릿 재작성·게이트 소거를 결합한 하이브리드 컴파일 패스.',
-      ],
-      en: [
-        'Deterministic verifier-closed harness checking exact operator norm error and gate count before accepting candidates.',
-        'Hybrid decomposition combining analytical Cartan/Solovay-Kitaev passes with local template rewriting.',
-      ],
-    },
-    metrics: [
-      { labelKo: '주최', labelEn: 'Host', value: 'Google Quantum AI', contextKo: 'Kaggle (2026–2027)', contextEn: 'Kaggle Competition (2026–2027)' },
-      { labelKo: '검증 방식', labelEn: 'Verification', value: 'Verifier-closed', contextKo: '유니터리 정합성 자동 검증', contextEn: 'Zero-tolerance unitary check' },
-    ],
-    stack: ['Python', 'NumPy', 'SciPy', 'Qiskit', 'Clifford+T Synthesis'],
-    links: [],
-  },
-  {
     slug: 'industrial-power-ad',
     name: 'Industrial Power AD',
     period: '2025.02 – 2025.07',

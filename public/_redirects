@@ -14,3 +14,9 @@
 /posts/:slug/index.html /blog/:slug/ 301
 /posts/:slug/ /blog/:slug/ 301
 /posts/:slug /blog/:slug/ 301
+
+# Kaggle VQCC project page removed on 2026-12-14
+/projects/kaggle-vqcc/ /projects/ 301
+/projects/kaggle-vqcc /projects/ 301
+/en/projects/kaggle-vqcc/ /en/projects/ 301
+/en/projects/kaggle-vqcc /en/projects/ 301
