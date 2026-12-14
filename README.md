@@ -40,8 +40,6 @@ beomdo-site/
 │   │   ├── projects.ts        # QEnvS, ROQET 등 프로젝트 설명 및 지표
 │   │   └── site.ts            # 사이트 메타, 검색엔진 인증(Google/Naver), 외부 링크
 │   ├── components/react/
-│   │   ├── QEnvSExplorer.tsx  # QEnvS 개방 양자 배터리 · Dicke √N 인터랙티브 탐색기
-│   │   ├── RoqetExplorer.tsx  # ROQET 사전 디코더 게이트 · KD+INT8 SoC 탐색기
 │   │   └── VisitCounter.tsx   # Cloudflare D1 기반 새로고침·봇 중복 제외 방문자 수
 │   └── pages/api/visits.ts    # Cloudflare Workers + D1 일일 고유 방문자 API (KST)
 └── public/

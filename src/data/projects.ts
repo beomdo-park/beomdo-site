@@ -12,7 +12,6 @@ export interface ProjectItem {
   metrics: { labelKo: string; labelEn: string; value: string; contextKo?: string; contextEn?: string }[];
   stack: string[];
   links: { labelKo: string; labelEn: string; href: string }[];
-  labTab?: 'qenvs' | 'roqet';
   relatedBlogPrefix?: string;
 }
 
@@ -63,7 +62,6 @@ export const PROJECTS: ProjectItem[] = [
       { labelKo: 'PyPI 패키지', labelEn: 'PyPI Package', href: 'https://pypi.org/project/qenvs/' },
       { labelKo: 'Zenodo DOI', labelEn: 'Zenodo DOI', href: 'https://doi.org/10.5281/zenodo.23359969' },
     ],
-    labTab: 'qenvs',
   },
   {
     slug: 'roqet',
@@ -107,7 +105,6 @@ export const PROJECTS: ProjectItem[] = [
       { labelKo: '8주차 개발 기록 시리즈', labelEn: '8-Week Technical Series', href: '/blog?series=ROQET' },
       { labelKo: 'IEIE 2026 포스터', labelEn: 'IEIE 2026 Poster', href: 'https://github.com/beomdo-park/Portfolio/tree/main/2026/0624_IEIE26_Summer' },
     ],
-    labTab: 'roqet',
     relatedBlogPrefix: 'project-roqet-',
   },
   {

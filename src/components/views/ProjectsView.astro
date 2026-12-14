@@ -16,8 +16,8 @@ const isKo = locale === 'ko';
   title={isKo ? '프로젝트' : 'Projects'}
   description={
     isKo
-      ? 'QEnvS 오픈소스 양자 제어 환경, ROQET QEC 온칩 디코더 SoC, Kaggle VQCC 등 직접 설계·구현한 프로젝트 및 인터랙티브 데모.'
-      : 'Engineered systems and interactive demos: QEnvS, ROQET On-Device QEC SoC, Kaggle VQCC, and Industrial Power Anomaly Detection.'
+      ? 'QEnvS 오픈소스 양자 제어 환경, ROQET QEC 온칩 디코더 SoC, Kaggle VQCC 등 직접 설계·구현한 프로젝트.'
+      : 'Engineered systems: QEnvS, ROQET On-Device QEC SoC, Kaggle VQCC, and Industrial Power Anomaly Detection.'
   }
 >
   <header class="pb-7 border-b border-[var(--border-hairline)] space-y-2.5">
@@ -26,8 +26,8 @@ const isKo = locale === 'ko';
     </h1>
     <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-[66ch] leading-relaxed">
       {isKo
-        ? '직접 설계·구현하고 물리·하드웨어 수준에서 검증한 시스템입니다. QEnvS와 ROQET 상세 페이지 안에는 브라우저에서 직접 실험해 볼 수 있는 인터랙티브 탐색기가 내장되어 있습니다.'
-        : 'Systems designed, implemented, and validated end-to-end. Open QEnvS or ROQET to use the embedded interactive physics and QEC experiment explorers.'}
+        ? '직접 설계·구현하고 물리·하드웨어 수준에서 검증한 시스템입니다.'
+        : 'Systems designed, implemented, and validated end-to-end.'}
     </p>
   </header>
 
@@ -42,11 +42,6 @@ const isKo = locale === 'ko';
                   {proj.name}
                 </a>
               </h2>
-              {proj.labTab && (
-                <span class="rounded bg-[var(--accent-primary-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent-primary)]">
-                  {isKo ? '인터랙티브 데모 포함' : 'Interactive demo'}
-                </span>
-              )}
             </div>
             <p class="mt-1 text-sm text-[var(--text-secondary)]">{proj.tagline[locale]}</p>
           </div>
@@ -76,7 +71,7 @@ const isKo = locale === 'ko';
             href={getLocalePath(locale, `/projects/${proj.slug}`)}
             class="font-medium text-[var(--accent-primary)] hover:underline"
           >
-            {isKo ? '아키텍처 & 데모 보기 →' : 'Architecture & demo →'}
+            {isKo ? '자세히 보기 →' : 'Case study →'}
           </a>
         </div>
       </article>

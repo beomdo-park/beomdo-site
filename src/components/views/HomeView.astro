@@ -92,7 +92,7 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
             href={getLocalePath(locale, '/projects')}
             class="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs sm:text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
           >
-            {isKo ? '프로젝트 · 데모' : 'Projects & Demos'}
+            {isKo ? '프로젝트' : 'Projects'}
           </a>
           <a
             href={getLocalePath(locale, '/cv')}
@@ -297,7 +297,7 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
                   href={getLocalePath(locale, `/projects/${proj.slug}`)}
                   class="font-medium text-[var(--accent-primary)] hover:underline shrink-0"
                 >
-                  {isKo ? '상세 & 데모 →' : 'Case study & demo →'}
+                  {isKo ? '자세히 보기 →' : 'Case study →'}
                 </a>
               </div>
             </div>
