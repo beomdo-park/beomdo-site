@@ -1,12 +1,15 @@
 name: Sync profile README
 
-# Every 10 minutes, download the GitHub profile README (beomdo-park/beomdo-park).
+# Download the GitHub profile README (beomdo-park/beomdo-park) when that repo says it changed
+# (its update-stats workflow sends a repository_dispatch), plus once a day in case a signal was missed.
 # If it changed and still parses, check and build the site, then commit the snapshot to main.
 # That push makes Cloudflare Workers Builds deploy the site. A README that fails to parse or
 # build is never committed, so the live site keeps the last good version.
 on:
+  repository_dispatch:
+    types: [profile-readme-updated]
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 18 * * *'
   workflow_dispatch:
 
 permissions:

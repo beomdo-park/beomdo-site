@@ -1,7 +1,7 @@
 # 프로필 README 연동
 
 사이트의 논문, 특허, 활동, 수상 목록은 GitHub 프로필 README(beomdo-park/beomdo-park)를 따릅니다.
-README를 고치면 `.github/workflows/readme-sync.yml`이 10분마다 받아 와서, 바뀐 내용이 있으면 검사와 빌드를 거쳐 이 폴더에 커밋합니다. 그 커밋이 Cloudflare 배포를 일으킵니다.
+README를 고쳐 push하면 프로필 저장소의 `update-stats.yml`이 이 저장소에 신호(repository_dispatch)를 보내고, `.github/workflows/readme-sync.yml`이 README를 받아 와서 바뀐 내용이 있으면 검사와 빌드를 거쳐 이 폴더에 커밋합니다. 그 커밋이 Cloudflare 배포를 일으킵니다. 신호가 빠질 때를 대비해 하루 한 번(한국 시각 03:17)도 확인합니다. 신호에는 프로필 저장소 Secret `SITE_SYNC_TOKEN`(이 저장소의 Contents 쓰기 권한만 있는 fine-grained 토큰)이 필요합니다.
 
 - `profile-readme.md`: 마지막으로 통과한 README 사본
 - `profile-readme.json`: 그 사본을 `scripts/readme-sync.mjs`가 바꾼 데이터 (손으로 고치지 않음)
