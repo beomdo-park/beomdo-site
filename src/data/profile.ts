@@ -96,8 +96,8 @@ export const PROFILE = {
     {
       date: '2026.11',
       readme: '컴퓨터공학과 포트폴리오 경진대회 수상',
-      titleKo: '컴퓨터공학과 포트폴리오 경진대회 우수상',
-      titleEn: 'Excellence Award — Computer Engineering Portfolio Competition',
+      titleKo: '컴퓨터공학과 포트폴리오 경진대회 수상',
+      titleEn: 'Award, Computer Engineering Portfolio Competition',
       orgKo: '국립한밭대학교',
       orgEn: 'Hanbat National University',
     },
@@ -136,8 +136,8 @@ export const PROFILE = {
     {
       date: '2025.10',
       readme: '컴퓨터공학과 포트폴리오 경진대회 수상',
-      titleKo: '컴퓨터공학과 포트폴리오 경진대회 우수상',
-      titleEn: 'Excellence Award — Computer Engineering Portfolio Competition',
+      titleKo: '컴퓨터공학과 포트폴리오 경진대회 수상',
+      titleEn: 'Award, Computer Engineering Portfolio Competition',
       orgKo: '국립한밭대학교',
       orgEn: 'Hanbat National University',
     },
