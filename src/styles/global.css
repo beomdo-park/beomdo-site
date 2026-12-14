@@ -277,7 +277,7 @@ html.dark .astro-code span {
   background-color: #FFFFFF;
 }
 
-/* GIF frame player: script in src/pages/blog/[slug].astro, frames from scripts/gif-frames.py */
+/* GIF frame player: script in src/pages/blog/[slug].astro, frames from scripts/gif-frames.mjs */
 .gif-player {
   display: block;
   margin: 1.75em 0 0.5em;

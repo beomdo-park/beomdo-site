@@ -7,3 +7,5 @@ node_modules/
 .env
 .env.*
 !.env.example
+# GIF frames for the post frame player, made by scripts/gif-frames.mjs on dev and build
+public/blog-assets/**/*.frames/

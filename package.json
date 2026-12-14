@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && npx pagefind --site dist",
+    "dev": "node scripts/gif-frames.mjs && astro dev",
+    "build": "node scripts/gif-frames.mjs && astro build && npx pagefind --site dist",
     "preview": "wrangler dev",
     "deploy": "pnpm check && pnpm build && wrangler deploy",
     "ship": "pnpm deploy && git push",
@@ -30,6 +30,7 @@
     "react-dom": "^19.1.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
+    "sharp": "0.34.5",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
