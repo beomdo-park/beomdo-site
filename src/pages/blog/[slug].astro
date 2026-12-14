@@ -225,16 +225,17 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       headings.forEach((h) => obs.observe(h));
     }
 
-    // 4. GIF frame player (frames from src/plugins/rehype-gif-frames.mjs): autoplay, one dot per scene,
-    //    arrows on hover. The mouse over the player pauses it; after it leaves, play resumes after a short wait.
-    //    A tap on a control (touch, no hover) pauses for a few seconds.
+    // 4. GIF frame player (frames from src/plugins/rehype-gif-frames.mjs): one dot per scene, arrows while paused.
+    //    Frames load as the image nears the screen; play starts at scene 1 when it first comes into view.
+    //    Moving the mouse over the player pauses it, and play resumes a short wait after the mouse leaves.
+    //    Only real movement counts: when the page scrolls under a still cursor, browsers fire pointerenter but
+    //    no pointermove, and pausing then looked like broken autoplay. prefers-reduced-motion is not honored
+    //    on purpose, because the GIFs this replaces always played. A tap on a control pauses for a few seconds.
     document.querySelectorAll('.prose img[data-gif-frames]').forEach((img) => {
       const { frames, steps } = JSON.parse(img.dataset.gifFrames || '{}');
       if (!Array.isArray(frames) || frames.length < 2) return;
       const RESUME_AFTER_LEAVE_MS = 1200;
       const RESUME_AFTER_TAP_MS = 4000;
-      const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      frames.forEach(([src]) => { new Image().src = src; });
 
       const player = document.createElement('span');
       player.className = 'gif-player';
@@ -264,7 +265,8 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
       let index = 0;
       let timer = 0;
-      let hovering = false;
+      let paused = false;
+      let started = false;
       const stepOf = (f) => steps.reduce((s, sf, i) => (sf <= f ? i : s), 0);
       const show = (f) => {
         index = (f + frames.length) % frames.length;
@@ -276,29 +278,41 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       const tick = () => { timer = setTimeout(() => { show(index + 1); tick(); }, frames[index][1]); };
       const resume = (wait) => {
         stop();
-        if (autoplay) timer = setTimeout(() => { show(index + 1); tick(); }, wait);
+        if (started) timer = setTimeout(() => { show(index + 1); tick(); }, wait);
       };
       const jump = (f) => {
         show(f);
         stop();
-        if (!hovering) resume(RESUME_AFTER_TAP_MS);
+        if (!paused) resume(RESUME_AFTER_TAP_MS);
       };
       prev.addEventListener('click', () => jump(steps[(stepOf(index) - 1 + steps.length) % steps.length]));
       next.addEventListener('click', () => jump(steps[(stepOf(index) + 1) % steps.length]));
       dots.forEach((d, i) => d.addEventListener('click', () => jump(steps[i])));
-      player.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        hovering = true;
+      player.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || paused || !(e.movementX || e.movementY)) return;
+        paused = true;
+        player.dataset.paused = '';
         stop();
       });
       player.addEventListener('pointerleave', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        hovering = false;
+        if (e.pointerType !== 'mouse' || !paused) return;
+        paused = false;
+        delete player.dataset.paused;
         resume(RESUME_AFTER_LEAVE_MS);
       });
 
+      const whenSeen = (options, fn) => {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+        }, options);
+        io.observe(player);
+      };
+      whenSeen({ rootMargin: '800px 0px' }, () => frames.forEach(([src]) => { new Image().src = src; }));
+      whenSeen({ threshold: 0.3 }, () => {
+        started = true;
+        if (!paused) tick();
+      });
       show(0);
-      if (autoplay) tick();
     });
   </script>
 </BaseLayout>

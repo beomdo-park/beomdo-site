@@ -60,8 +60,8 @@ typography:
 
 spacing:
   grid: 8px
-  container-max: 896px # max-w-4xl editorial spine
-  prose-max: 70ch
+  container-max: 896px # max-w-4xl editorial spine; wider on wide screens: 1152px from 1280px (xl), 1280px from 1536px (2xl), 1440px from 2200px (3xl) with prose at 17px
+  prose-max: column # post body fills its grid column (626px at 896, about 914px at 1280, 1034px at 1440)
   section-gap: 56px
   header-height: 60px
 
