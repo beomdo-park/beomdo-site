@@ -19,7 +19,7 @@ tags:
 lang: ko
 legacySlug: research-figure-pipeline
 draft: false
-heroImage: /blog-assets/research-figure-pipeline/figs/thumbnail.png
+heroImage: /blog-assets/research-figure-pipeline/figs/ai_draft_B.jpg
 ---
 
 > 실험이 끝나고 표를 정리할 때까지는 괜찮은데, 그 결과를 한 장의 그림으로 압축해 보여줘야 할 때 막막해지곤 합니다. 이 글은 그 과정을 조금 수월하게 처리하기 위해 제가 쓰고 있는 파이프라인과, 생성형 AI를 쓰면서 지키고 있는 기준을 정리한 기록입니다.

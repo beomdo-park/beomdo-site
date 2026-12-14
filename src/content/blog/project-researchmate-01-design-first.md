@@ -26,7 +26,7 @@ lang: ko
 draft: false
 series: ResearchMate
 seriesOrder: 1
-heroImage: /blog-assets/project-researchmate-01-design-first/flow.svg
+heroImage: /blog-assets/project-researchmate-01-design-first/approval-screen.svg
 ---
 
 > 유클리드소프트에서 진행하는 <a class="link-quiet" href="https://abcbootcamp.kr/abc_mentor/">ABC 프로젝트 멘토링</a>에 16기로 참여하게 되었습니다. 작년 8기, 올해 상반기 2기에 이어 세 번째입니다. 이번 주제는 **[(주)메이아이] 데이터 연계형 AI 에이전트 및 지능형 플랫폼 구현**입니다.

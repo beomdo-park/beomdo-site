@@ -26,7 +26,7 @@ lang: ko
 draft: false
 series: ResearchMate
 seriesOrder: 3
-heroImage: /blog-assets/project-researchmate-03-approval-reflect/card-state.svg
+heroImage: /blog-assets/project-researchmate-03-approval-reflect/fix-hash.svg
 ---
 
 > ABC 프로젝트 멘토링 16기 ResearchMate의 세 번째 기술노트입니다. 지난 글은 <a class="link-quiet" href="/blog/project-researchmate-02-schema-backend/">2주차, 스키마와 백엔드 뼈대</a>입니다. 그사이 중간결과보고서를 제출했고, 이번 글은 보고서에 짧게 적은 PI 승인과 원고 반영을 자세히 다룹니다.

@@ -26,7 +26,7 @@ lang: ko
 draft: false
 series: ResearchMate
 seriesOrder: 2
-heroImage: /blog-assets/project-researchmate-02-schema-backend/request.svg
+heroImage: /blog-assets/project-researchmate-02-schema-backend/gate-event.svg
 ---
 
 > ABC 프로젝트 멘토링 16기 ResearchMate의 두 번째 기술노트입니다. 지난 글은 <a class="link-quiet" href="/blog/project-researchmate-01-design-first/">1주차, 연구 검증 플랫폼 설계</a>입니다.
