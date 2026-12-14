@@ -277,6 +277,108 @@ html.dark .astro-code span {
   background-color: #FFFFFF;
 }
 
+/* GIF frame player: script in src/pages/blog/[slug].astro, frames from scripts/gif-frames.py */
+.gif-player {
+  display: block;
+  margin: 1.75em 0 0.5em;
+}
+
+.gif-stage {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.prose .gif-stage img {
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.gif-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid #E4E4E7;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #18181B;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gif-arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.gif-arrow-prev {
+  left: 0.6rem;
+}
+
+.gif-arrow-next {
+  right: 0.6rem;
+}
+
+.gif-player:hover .gif-arrow,
+.gif-player:focus-within .gif-arrow {
+  opacity: 1;
+}
+
+.gif-arrow:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+@media (hover: none) {
+  .gif-arrow {
+    opacity: 0.85;
+  }
+}
+
+.gif-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  margin-top: 0.5rem;
+}
+
+.gif-dot {
+  padding: 0.35rem;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.gif-dot::before {
+  content: '';
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--text-tertiary);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gif-dot:hover::before {
+  border-color: var(--text-primary);
+}
+
+.gif-dot[aria-current='true']::before {
+  border-color: var(--text-primary);
+  background-color: var(--text-primary);
+}
+
 /* Quiet in-text link (class="link-quiet"): grey like body text instead of the accent blue */
 .prose a.link-quiet {
   color: var(--text-secondary);

@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkCallouts from './src/plugins/remark-callouts.mjs';
+import rehypeGifFrames from './src/plugins/rehype-gif-frames.mjs';
 
 const SITE_URL = process.env.SITE_URL || 'https://beomdo-site.pbeomdo.workers.dev';
 
@@ -23,7 +24,7 @@ export default defineConfig({
     react(),
     mdx({
       remarkPlugins: [remarkMath, remarkCallouts],
-      rehypePlugins: [[rehypeKatex, { strict: false }]],
+      rehypePlugins: [[rehypeKatex, { strict: false }], rehypeGifFrames],
     }),
     sitemap({
       filter: (page) => !page.includes('/api/'),
@@ -31,7 +32,7 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkMath, remarkCallouts],
-    rehypePlugins: [[rehypeKatex, { strict: false }]],
+    rehypePlugins: [[rehypeKatex, { strict: false }], rehypeGifFrames],
     shikiConfig: {
       themes: {
         light: 'github-light',

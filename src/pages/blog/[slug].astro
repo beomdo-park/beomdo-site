@@ -224,5 +224,81 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       );
       headings.forEach((h) => obs.observe(h));
     }
+
+    // 4. GIF frame player (frames from src/plugins/rehype-gif-frames.mjs): autoplay, one dot per scene,
+    //    arrows on hover. The mouse over the player pauses it; after it leaves, play resumes after a short wait.
+    //    A tap on a control (touch, no hover) pauses for a few seconds.
+    document.querySelectorAll('.prose img[data-gif-frames]').forEach((img) => {
+      const { frames, steps } = JSON.parse(img.dataset.gifFrames || '{}');
+      if (!Array.isArray(frames) || frames.length < 2) return;
+      const RESUME_AFTER_LEAVE_MS = 1200;
+      const RESUME_AFTER_TAP_MS = 4000;
+      const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      frames.forEach(([src]) => { new Image().src = src; });
+
+      const player = document.createElement('span');
+      player.className = 'gif-player';
+      const stage = document.createElement('span');
+      stage.className = 'gif-stage';
+      img.parentNode?.insertBefore(player, img);
+      stage.appendChild(img);
+      player.appendChild(stage);
+
+      const chevron = (d) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+      const control = (cls, label, html, parent) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = cls;
+        b.setAttribute('aria-label', label);
+        b.innerHTML = html;
+        parent.appendChild(b);
+        return b;
+      };
+      const prev = control('gif-arrow gif-arrow-prev', '이전 장면', chevron('M15 18l-6-6 6-6'), stage);
+      const next = control('gif-arrow gif-arrow-next', '다음 장면', chevron('M9 6l6 6-6 6'), stage);
+      const dotRow = document.createElement('span');
+      dotRow.className = 'gif-dots';
+      player.appendChild(dotRow);
+      const dots = steps.map((_, i) => control('gif-dot', `장면 ${i + 1}`, '', dotRow));
+
+      let index = 0;
+      let timer = 0;
+      let hovering = false;
+      const stepOf = (f) => steps.reduce((s, sf, i) => (sf <= f ? i : s), 0);
+      const show = (f) => {
+        index = (f + frames.length) % frames.length;
+        img.src = frames[index][0];
+        const s = stepOf(index);
+        dots.forEach((d, i) => (i === s ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      };
+      const stop = () => { clearTimeout(timer); timer = 0; };
+      const tick = () => { timer = setTimeout(() => { show(index + 1); tick(); }, frames[index][1]); };
+      const resume = (wait) => {
+        stop();
+        if (autoplay) timer = setTimeout(() => { show(index + 1); tick(); }, wait);
+      };
+      const jump = (f) => {
+        show(f);
+        stop();
+        if (!hovering) resume(RESUME_AFTER_TAP_MS);
+      };
+      prev.addEventListener('click', () => jump(steps[(stepOf(index) - 1 + steps.length) % steps.length]));
+      next.addEventListener('click', () => jump(steps[(stepOf(index) + 1) % steps.length]));
+      dots.forEach((d, i) => d.addEventListener('click', () => jump(steps[i])));
+      player.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        hovering = true;
+        stop();
+      });
+      player.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        hovering = false;
+        resume(RESUME_AFTER_LEAVE_MS);
+      });
+
+      show(0);
+      if (autoplay) tick();
+    });
   </script>
 </BaseLayout>
