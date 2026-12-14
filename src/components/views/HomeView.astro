@@ -27,6 +27,7 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
       thumbnail: post.data.heroImage || firstImg,
     };
   });
+const [leadPost, ...otherPosts] = recentPosts;
 ---
 
 <BaseLayout locale={locale}>
@@ -306,7 +307,7 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
       </div>
     </section>
 
-    <!-- 5. Clearly Separated Blog Inset Strip (with Mini Thumbnails) -->
+    <!-- 5. Blog strip: the newest post large, the next three as small cards -->
     <section class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2 pb-1">
         <div>
@@ -321,41 +322,49 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
         </a>
       </div>
 
-      <ul class="divide-y divide-[var(--border-hairline)]">
-        {recentPosts.map((post) => (
-          <li class="py-3 first:pt-1 last:pb-0">
-            <a href={`/blog/${post.id}`} class="group flex items-center justify-between gap-4">
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center gap-2 font-mono text-[11px] text-[var(--text-tertiary)]">
-                  <time datetime={post.data.pubDate.toISOString()} class="tabular-nums">
-                    {post.data.pubDate.toISOString().slice(0, 10)}
-                  </time>
-                  {post.data.series && (
-                    <span class="rounded bg-[var(--accent-primary-soft)] px-1.5 py-0.5 text-[10px] text-[var(--accent-primary)]">
-                      {post.data.series}{post.data.seriesOrder ? ` #${post.data.seriesOrder}` : ''}
-                    </span>
-                  )}
-                </div>
-                <div class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+      <div class="space-y-4">
+        <a href={`/blog/${leadPost.id}`} class="group grid gap-4 sm:grid-cols-5 sm:items-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 sm:p-4 hover:border-[var(--accent-primary)] transition-colors">
+          {leadPost.thumbnail && (
+            <div class="sm:col-span-3 aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-white p-3">
+              <img src={leadPost.thumbnail} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
+            </div>
+          )}
+          <div class="sm:col-span-2 space-y-2">
+            <div class="flex items-center gap-2 font-mono text-[11px] text-[var(--text-tertiary)]">
+              <time datetime={leadPost.data.pubDate.toISOString()} class="tabular-nums">{leadPost.data.pubDate.toISOString().slice(0, 10)}</time>
+              {leadPost.data.series && (
+                <span class="rounded bg-[var(--accent-primary-soft)] px-1.5 py-0.5 text-[10px] text-[var(--accent-primary)]">
+                  {leadPost.data.series}{leadPost.data.seriesOrder ? ` #${leadPost.data.seriesOrder}` : ''}
+                </span>
+              )}
+            </div>
+            <div class="text-lg font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+              {leadPost.data.title}
+            </div>
+            <p class="text-[13px] leading-relaxed text-[var(--text-secondary)] line-clamp-3">{leadPost.data.description}</p>
+          </div>
+        </a>
+
+        <ul class="grid gap-3 sm:grid-cols-3">
+          {otherPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`} class="group block space-y-2">
+                {post.thumbnail && (
+                  <div class="aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-white p-2">
+                    <img src={post.thumbnail} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
+                  </div>
+                )}
+                <time datetime={post.data.pubDate.toISOString()} class="block font-mono text-[11px] text-[var(--text-tertiary)] tabular-nums">
+                  {post.data.pubDate.toISOString().slice(0, 10)}
+                </time>
+                <div class="text-sm font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors line-clamp-2">
                   {post.data.title}
                 </div>
-              </div>
-
-              {post.thumbnail && (
-                <div class="hidden sm:block shrink-0 w-16 h-11 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-white p-1">
-                  <img
-                    src={post.thumbnail}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-contain"
-                  />
-                </div>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   </div>
 </BaseLayout>
