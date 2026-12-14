@@ -330,7 +330,7 @@ html.dark .astro-code span {
 }
 
 .gif-player:hover .gif-arrow,
-.gif-player:focus-within .gif-arrow {
+.gif-player:has(:focus-visible) .gif-arrow {
   opacity: 1;
 }
 
