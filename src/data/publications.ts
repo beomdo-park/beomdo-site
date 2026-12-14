@@ -43,7 +43,7 @@ const PUBLICATION_DETAILS: Publication[] = [
     id: 'park-2026-aaai-qb',
     year: 2026,
     title: 'Multi-Stage Reinforcement Learning for Robust Charging of Quantum Batteries',
-    authorsKo: '박범도, 장현석, 박준성, 백민석 외',
+    authorsKo: '박범도, 장현석, 박준성, 백민우 외',
     authorsEn: 'Beomdo Park, H. Jang, J. Park, M. Baek, et al.',
     venueKo: 'AAAI-26 Student Abstract and Poster Program (싱가포르)',
     venueEn: 'AAAI-26 Student Abstract and Poster Program, Singapore',
