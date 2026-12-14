@@ -36,7 +36,8 @@ beomdo-site/
 │   ├── content/blog/*.md      # 블로그 포스트 (KaTeX 수식, [!NOTE] 콜아웃, 코드 복사)
 │   ├── data/
 │   │   ├── profile.ts         # 소개 문구, 연구 분야 3축, 학력, 경력, 수상, 기술 스택
-│   │   ├── publications.ts    # 논문 20편 + 등록특허 1건 (DBpia 링크 & BibTeX)
+│   │   ├── publications.ts    # 논문과 특허의 상세(DBpia 링크 & BibTeX), 목록 자체는 프로필 README
+│   │   ├── readme.ts          # 프로필 README에서 뽑은 데이터 (readme/FORMAT.md 참고)
 │   │   ├── projects.ts        # QEnvS, ROQET 등 프로젝트 설명 및 지표
 │   │   └── site.ts            # 사이트 메타, 검색엔진 인증(Google/Naver), 외부 링크
 │   ├── components/react/

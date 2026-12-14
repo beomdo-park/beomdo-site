@@ -2,6 +2,8 @@ export type PublicationScope = 'international' | 'domestic';
 export type PublicationKind = 'journal' | 'conference' | 'workshop' | 'patent';
 export type ResearchTopic = 'quantum-battery' | 'qec' | 'scientific-ml';
 
+import { README, type ReadmePaper } from './readme';
+
 export interface Publication {
   id: string;
   year: number;
@@ -31,7 +33,12 @@ function dbpiaSearchUrl(query: string): string {
   return `https://www.dbpia.co.kr/search/topSearch?searchOption=all&query=${encodeURIComponent(query)}`;
 }
 
-export const PUBLICATIONS: Publication[] = [
+/**
+ * Hand-kept details the README does not carry (BibTeX, DBpia links, English venue names, topic, featured).
+ * Which papers exist, their year, title, author position and link come from the profile README
+ * (see ./readme.ts); an entry here is matched to a README item by title.
+ */
+const PUBLICATION_DETAILS: Publication[] = [
   {
     id: 'park-2026-aaai-qb',
     year: 2026,
@@ -542,6 +549,120 @@ export const PUBLICATIONS: Publication[] = [
 }`,
   },
 ];
+
+const normTitle = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const ordinalEn = (n: number) => {
+  const tail = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
+  return `${n}${tail} author`;
+};
+
+function topicOf(title: string): ResearchTopic {
+  if (/양자 ?배터리|quantum batter|OQB|open quantum/i.test(title)) return 'quantum-battery';
+  if (/QEC|오류 ?정정|표면 ?부호|surface code|decoder|디코더|LDPC/i.test(title)) return 'qec';
+  return 'scientific-ml';
+}
+
+/** A paper that is in the README but has no hand-kept details yet. */
+function fromReadme(r: ReadmePaper): Publication {
+  const tag = r.venueTag.replace(/\s*\(.*\)$/, '').trim();
+  const domestic = /^(IEIE|KICS|KIPS|KIISE)\b/.test(tag);
+  const kind: PublicationKind = /workshop/i.test(r.venueTag)
+    ? 'workshop'
+    : /IEEE|Energies|Journal|Transactions/i.test(r.venueTag) || r.tags.some((t) => t === 'SCIE' || t === 'ESCI')
+      ? 'journal'
+      : 'conference';
+  const venue = r.venue || r.venueTag;
+  const key = `${normTitle(r.title).slice(0, 24) || 'paper'}${r.year}`;
+  return {
+    id: `readme-${r.year}-${normTitle(r.title).slice(0, 32)}`,
+    year: r.year,
+    title: r.title,
+    authorsKo: r.authors,
+    authorsEn: r.authors,
+    venueKo: venue,
+    venueEn: venue,
+    venueShort: /\d/.test(tag) ? tag : `${tag} ${r.year}`,
+    scope: domestic ? 'domestic' : 'international',
+    kind,
+    roleKo: `${r.role}저자`,
+    roleEn: ordinalEn(r.role),
+    isFirstAuthor: r.role === 1,
+    indexing: r.tags.find((t) => t === 'SCIE' || t === 'ESCI'),
+    awardKo: r.award,
+    awardEn: r.award,
+    topic: topicOf(r.title),
+    url: r.url,
+    urlLabel: r.url ? 'Link' : undefined,
+    dbpiaUrl: domestic ? dbpiaSearchUrl(r.title) : undefined,
+    bibtex: `@${kind === 'journal' ? 'article' : 'inproceedings'}{${key},
+  title={${r.title}},
+  author={${r.authors}},
+  ${kind === 'journal' ? 'journal' : 'booktitle'}={${venue}},
+  year={${r.year}}
+}`,
+  };
+}
+
+/**
+ * The README decides which papers and patents are listed; details fill in what it does not say.
+ * Within a year, papers new in the README come first, then known ones in their hand-kept order.
+ */
+function mergeWithReadme(details: Publication[]): Publication[] {
+  const byTitle = new Map(details.map((d) => [normTitle(d.title), d]));
+  const order = new Map(details.map((d, i) => [d.id, i]));
+  const merged: Publication[] = README.papers.map((r) => {
+    const d = byTitle.get(normTitle(r.title));
+    if (!d) return fromReadme(r);
+    const url = r.url ?? d.url;
+    return {
+      ...d,
+      year: r.year,
+      title: r.title,
+      roleKo: `${r.role}저자`,
+      roleEn: ordinalEn(r.role),
+      isFirstAuthor: r.role === 1,
+      indexing: r.tags.find((t) => t === 'SCIE' || t === 'ESCI') ?? d.indexing,
+      url,
+      urlLabel: url === d.url ? d.urlLabel : 'Link',
+    };
+  });
+  for (const r of README.patents) {
+    const d = byTitle.get(normTitle(r.title));
+    merged.push(
+      d
+        ? { ...d, year: r.year, title: r.title }
+        : {
+            id: `readme-patent-${r.number}`,
+            year: r.year,
+            title: r.title,
+            authorsKo: r.inventors,
+            authorsEn: r.inventors,
+            venueKo: `대한민국 등록특허 제${r.number}호 (${r.date} 등록${r.holder ? `, ${r.holder}` : ''})`,
+            venueEn: `Korean Patent No. ${r.number} (granted ${r.date})`,
+            venueShort: '등록특허',
+            scope: 'domestic',
+            kind: 'patent',
+            roleKo: r.share ? `공동발명자 (기여도 ${r.share}%)` : '공동발명자',
+            roleEn: r.share ? `Co-inventor (${r.share}%)` : 'Co-inventor',
+            isFirstAuthor: false,
+            topic: topicOf(r.title),
+            bibtex: `@misc{patent${r.number.replace(/\D/g, '')},
+  title={${r.title}},
+  author={${r.inventors}},
+  note={Korean Patent ${r.number}},
+  year={${r.year}}
+}`,
+          },
+    );
+  }
+  const listed = new Set([...README.papers, ...README.patents].map((r) => normTitle(r.title)));
+  const dropped = details.filter((d) => !listed.has(normTitle(d.title))).map((d) => d.id);
+  if (dropped.length) console.warn(`[readme] publications kept in publications.ts but not in the README (not shown): ${dropped.join(', ')}`);
+  const known = (p: Publication) => order.get(p.id) ?? -1;
+  return merged.sort((a, b) => b.year - a.year || known(a) - known(b));
+}
+
+export const PUBLICATIONS: Publication[] = mergeWithReadme(PUBLICATION_DETAILS);
 
 export const PUB_STATS = {
   totalPapers: PUBLICATIONS.filter((p) => p.kind !== 'patent').length,

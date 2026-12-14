@@ -1,3 +1,5 @@
+import { README } from './readme';
+
 export const PROFILE = {
   bio: {
     ko: '국립한밭대학교 컴퓨터공학과 Eco AI Lab 학부연구생입니다. 개방 양자계의 강화학습 제어(양자 배터리)와 초전도 표면 부호를 위한 1 µs 이내 온칩 신경망 QEC 디코더를 연구하며, 물리 검증 양자 제어 오픈소스 라이브러리 QEnvS를 개발·유지보수하고 있습니다.',
@@ -39,6 +41,7 @@ export const PROFILE = {
   experiences: [
     {
       period: '2025.05 – 2026.03',
+      readme: 'Eco AI Lab 랩장',
       roleKo: 'Eco AI Lab 랩장 및 학부연구생',
       roleEn: 'Lab Lead & Undergraduate Researcher',
       orgKo: '국립한밭대학교 Eco AI Lab',
@@ -49,6 +52,7 @@ export const PROFILE = {
     },
     {
       period: '2026.03 – 2026.05',
+      readme: '2026 ABC 프로젝트 멘토링',
       roleKo: 'ROQET 팀장 — QEC 온칩 AI 가속기 SoC 설계',
       roleEn: 'Team Lead — ROQET QEC Accelerator SoC',
       orgKo: '2026 ABC 프로젝트 멘토링 (유클리드소프트)',
@@ -58,6 +62,7 @@ export const PROFILE = {
     },
     {
       period: '2025.06 – 2025.07',
+      readme: '기업 인턴십',
       roleKo: '소프트웨어 엔지니어링 인턴',
       roleEn: 'Software Engineering Intern',
       orgKo: '(주)아군 (Argoon Co., Ltd.)',
@@ -68,6 +73,7 @@ export const PROFILE = {
     },
     {
       period: '2025.05 – 2025.06',
+      readme: 'ABC 프로젝트 멘토링',
       roleKo: '산업 전력 이상치 탐지 프로젝트 멘티',
       roleEn: 'Research Mentee — Industrial Power Anomaly Detection',
       orgKo: '2025 ABC 프로젝트 멘토링 (유클리드소프트)',
@@ -77,6 +83,7 @@ export const PROFILE = {
     },
     {
       period: '2025.03 – 2025.06',
+      readme: '데이터사이언스 실습조교 (25-1)',
       roleKo: '데이터사이언스 실습조교 (25-1학기)',
       roleEn: 'Teaching Assistant — Data Science',
       orgKo: '국립한밭대학교 컴퓨터공학과 (이상금 교수님)',
@@ -88,6 +95,7 @@ export const PROFILE = {
   awards: [
     {
       date: '2026.11',
+      readme: '컴퓨터공학과 포트폴리오 경진대회 수상',
       titleKo: '컴퓨터공학과 포트폴리오 경진대회 우수상',
       titleEn: 'Excellence Award — Computer Engineering Portfolio Competition',
       orgKo: '국립한밭대학교',
@@ -95,6 +103,7 @@ export const PROFILE = {
     },
     {
       date: '2026.10',
+      readme: '국립한밭대학교 창의적 종합설계 경진대회 장려상',
       titleKo: '창의적 종합설계 경진대회 장려상 (ROQET QEC 온디바이스 AI 가속기 SoC)',
       titleEn: 'Encouragement Award — Creative Comprehensive Design Competition (ROQET SoC)',
       orgKo: '국립한밭대학교',
@@ -102,6 +111,7 @@ export const PROFILE = {
     },
     {
       date: '2026.08',
+      readme: '데이콘 제3회 풍력발전량 예측 AI 경진대회',
       titleKo: '데이콘 제3회 풍력발전량 예측 AI 경진대회 상위 2% (38위 / 2,195명, Private)',
       titleEn: 'Top 2% (38th / 2,195, Private LB) — 3rd Wind Power Forecasting AI Competition',
       orgKo: 'DACON',
@@ -109,6 +119,7 @@ export const PROFILE = {
     },
     {
       date: '2025.11',
+      readme: '한국통신학회 학부생 캡스톤디자인 경진대회 우수상',
       titleKo: '한국통신학회 추계 학부생 캡스톤디자인 경진대회 우수상',
       titleEn: 'Excellence Award — KICS Fall Undergraduate Capstone Competition',
       orgKo: '한국통신학회 (KICS)',
@@ -116,6 +127,7 @@ export const PROFILE = {
     },
     {
       date: '2025.11',
+      readme: '한국통신학회 추계 우수논문상 장려상',
       titleKo: '한국통신학회 추계 우수논문상 장려상',
       titleEn: 'Encouragement Award — KICS Fall Best Undergraduate Paper',
       orgKo: '한국통신학회 (KICS)',
@@ -123,6 +135,7 @@ export const PROFILE = {
     },
     {
       date: '2025.10',
+      readme: '컴퓨터공학과 포트폴리오 경진대회 수상',
       titleKo: '컴퓨터공학과 포트폴리오 경진대회 우수상',
       titleEn: 'Excellence Award — Computer Engineering Portfolio Competition',
       orgKo: '국립한밭대학교',
@@ -130,6 +143,7 @@ export const PROFILE = {
     },
     {
       date: '2025.11',
+      readme: 'TOPCIT 정기평가 수준 3',
       titleKo: 'TOPCIT 정기평가 수준 3',
       titleEn: 'TOPCIT Level 3',
       orgKo: '정보통신기획평가원 (IITP)',
@@ -137,6 +151,7 @@ export const PROFILE = {
     },
     {
       date: '2025.06',
+      readme: '데이터분석 준전문가(ADsP)',
       titleKo: '데이터분석 준전문가 (ADsP)',
       titleEn: 'ADsP (Advanced Data Analytics Semi-Professional)',
       orgKo: '한국데이터산업진흥원 (K-DATA)',
@@ -150,3 +165,37 @@ export const PROFILE = {
     { groupKo: '웹 · 데이터 · 문서화', groupEn: 'Web, Data & Tooling', items: ['Python', 'TypeScript', 'Astro', 'React', 'Cloudflare Workers / D1', 'PostgreSQL', 'LaTeX / TikZ'] },
   ],
 };
+
+/**
+ * The README's Experience table and Awards list decide which rows the CV shows, in README order,
+ * with the README's dates. A hand-kept entry above is attached by its `readme` title (awards also
+ * by date prefix) and supplies the wording, including English; a README row without one is shown
+ * as the README writes it.
+ */
+type Experience = Omit<(typeof PROFILE.experiences)[number], 'readme'> & { url?: string };
+type Award = Omit<(typeof PROFILE.awards)[number], 'readme'>;
+
+function unmatched(kind: string, titles: string[]) {
+  if (titles.length) console.warn(`[readme] ${kind} kept in profile.ts but not in the README (not shown): ${titles.join(', ')}`);
+}
+
+export const EXPERIENCES: Experience[] = README.activities.map((r) => {
+  const d = PROFILE.experiences.find((e) => e.readme === r.title);
+  if (d) {
+    const { readme: _, ...rest } = d;
+    return { ...rest, period: r.period, url: r.url ?? ('url' in d ? d.url : undefined) };
+  }
+  return { period: r.period, roleKo: r.title, roleEn: r.title, orgKo: r.org, orgEn: r.org, detailKo: r.detail, detailEn: r.detail, url: r.url };
+});
+unmatched('experiences', PROFILE.experiences.filter((e) => !README.activities.some((r) => r.title === e.readme)).map((e) => e.roleKo));
+
+const awardMatch = (d: (typeof PROFILE.awards)[number], r: (typeof README.awards)[number]) => d.readme === r.title && r.date.startsWith(d.date);
+export const AWARDS: Award[] = README.awards.map((r) => {
+  const d = PROFILE.awards.find((a) => awardMatch(a, r));
+  if (d) {
+    const { readme: _, ...rest } = d;
+    return { ...rest, date: r.date };
+  }
+  return { date: r.date, titleKo: r.title, titleEn: r.title, orgKo: r.detail ?? '', orgEn: r.detail ?? '' };
+});
+unmatched('awards', PROFILE.awards.filter((a) => !README.awards.some((r) => awardMatch(a, r))).map((a) => a.titleKo));

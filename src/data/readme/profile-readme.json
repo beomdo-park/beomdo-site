@@ -1,0 +1,372 @@
+{
+  "papers": [
+    {
+      "year": 2026,
+      "title": "Multi-Stage Reinforcement Learning for Robust Charging of Quantum Batteries",
+      "venueTag": "AAAI",
+      "venue": "AAAI-26, Singapore",
+      "authors": "Beomdo Park, H. Jang, J. Park, M. Baek, et al.",
+      "role": 1,
+      "tags": [],
+      "line": 77
+    },
+    {
+      "year": 2026,
+      "title": "Measurement-Informed Safe Reinforcement Learning for Quantum Battery Charging via Harmonic-Syndrome Diagnostics and BMS Constraints",
+      "url": "https://tqe.ieee.org/2026/03/03/measurement-informed-safe-reinforcement-learning-for-quantum-battery-charging-via-harmonic-syndrome-diagnostics-and-bms-constraints/",
+      "venueTag": "IEEE",
+      "venue": "IEEE Transactions on Quantum Engineering",
+      "authors": "S. Lee, Beomdo Park, J. Park, H. Jang, et al.",
+      "role": 2,
+      "tags": [
+        "ESCI"
+      ],
+      "line": 80
+    },
+    {
+      "year": 2026,
+      "title": "긍정, 부정 기여 분석과 선택적 호출 게이트 기반 표면 부호 AI 사전 디코더의 호출 보정",
+      "venueTag": "IEIE",
+      "venue": "대한전자공학회 하계종합학술대회",
+      "authors": "Beomdo Park, H. Jang, J. Park, S. Lee",
+      "role": 1,
+      "tags": [
+        "Poster"
+      ],
+      "line": 83
+    },
+    {
+      "year": 2026,
+      "title": "물리 지식 기반 그래프 트랜스포머 강화학습을 이용한 강건한 양자 배터리 충전 최적화 연구",
+      "venueTag": "KICS",
+      "venue": "한국통신학회 동계종합학술발표회 · 용평리조트",
+      "authors": "Beomdo Park, J. Park, H. Jang, et al.",
+      "role": 1,
+      "tags": [
+        "Oral"
+      ],
+      "line": 86
+    },
+    {
+      "year": 2025,
+      "title": "그래프 신경망 기반 강화학습을 통한 양자 배터리 초흡수 이득 활용",
+      "venueTag": "KICS",
+      "venue": "한국통신학회 추계종합학술발표회",
+      "authors": "Beomdo Park, H. Jang, J. Park, et al.",
+      "role": 1,
+      "award": "학부생 캡스톤디자인 경진대회 우수상",
+      "tags": [],
+      "line": 91
+    },
+    {
+      "year": 2025,
+      "title": "단계적 강화학습 프레임워크를 통한 강건한 양자 배터리 충전",
+      "venueTag": "KICS",
+      "venue": "한국통신학회 추계종합학술발표회",
+      "authors": "J. Park, H. Jang, Beomdo Park, et al.",
+      "role": 3,
+      "award": "우수논문상 장려상",
+      "tags": [],
+      "line": 94
+    },
+    {
+      "year": 2025,
+      "title": "고속 푸리에 변환(FFT) 기반 주기 추출 및 윈도우 구성을 활용한 GELU CNN-GRU AE 모델의 산업 전력 시계열 이상치 탐지",
+      "url": "https://github.com/beomdo-park/Portfolio/tree/main/2025/0624_0627_IEIE_Conference",
+      "venueTag": "IEIE",
+      "venue": "대한전자공학회 하계종합학술대회 · 제주",
+      "authors": "Beomdo Park, W. Kwon, C. Lee, T. Heo, S. Lee",
+      "role": 1,
+      "tags": [],
+      "line": 97
+    },
+    {
+      "year": 2026,
+      "title": "추정 오차의 비대칭 전파와 SAC 정책 안정성: 텐던 구동 로봇에서의 사례 분석",
+      "venueTag": "IEIE",
+      "venue": "",
+      "authors": "",
+      "role": 4,
+      "tags": [],
+      "line": 108
+    },
+    {
+      "year": 2026,
+      "title": "비마르코프 환경의 OQBs 충전 최적화를 위한 LSTM-SAC 프레임워크",
+      "venueTag": "KICS",
+      "venue": "",
+      "authors": "",
+      "role": 2,
+      "tags": [],
+      "line": 109
+    },
+    {
+      "year": 2026,
+      "title": "개방 양자계 환경에서의 양자 배터리 충전 프로토콜 최적화를 위한 커리큘럼 강화학습 프레임워크",
+      "venueTag": "KICS",
+      "venue": "",
+      "authors": "",
+      "role": 3,
+      "tags": [],
+      "line": 110
+    },
+    {
+      "year": 2026,
+      "title": "회전 표면 부호 기반 양자 오류 정정을 위한 경량 MLP 디코더의 양자화 및 FPGA 매핑 적합성 분석",
+      "venueTag": "IEIE",
+      "venue": "",
+      "authors": "",
+      "role": 2,
+      "tags": [],
+      "line": 111
+    },
+    {
+      "year": 2026,
+      "title": "엣지 환경에서의 QEC를 위한 Hybrid 지식 증류 기반의 PTQ 경량화 파이프라인 설계",
+      "venueTag": "IEIE",
+      "venue": "",
+      "authors": "",
+      "role": 3,
+      "tags": [],
+      "line": 112
+    },
+    {
+      "year": 2026,
+      "title": "DEPLOY-RL: Active Boundary Discovery & Conservative Certification for Deployable RL in Safety-Critical Continuous Processes",
+      "venueTag": "IJCAI/ECAI",
+      "venue": "",
+      "authors": "",
+      "role": 5,
+      "tags": [],
+      "line": 113
+    },
+    {
+      "year": 2026,
+      "title": "Less Can Be Safer: Tail-Risk Reduction via Capacity-Constrained Policies in Industrial RL",
+      "venueTag": "KDD",
+      "venue": "",
+      "authors": "",
+      "role": 5,
+      "tags": [],
+      "line": 114
+    },
+    {
+      "year": 2026,
+      "title": "When Curriculum Becomes Critical: Automated Physics-Grounded Task Progressions for Open Quantum Control",
+      "venueTag": "IJCAI",
+      "venue": "",
+      "authors": "",
+      "role": 3,
+      "tags": [],
+      "line": 115
+    },
+    {
+      "year": 2026,
+      "title": "Structured EXPLAIN Feedback Improves SQL Generation with a 4B SLM on Industrial Time-Series Data",
+      "url": "https://usail-hkust.github.io/aidatasci/accepted-papers.html",
+      "venueTag": "KDD Workshop(AIDataSci)",
+      "venue": "",
+      "authors": "",
+      "role": 4,
+      "tags": [],
+      "line": 116
+    },
+    {
+      "year": 2026,
+      "title": "LLM Priors for Sample-Efficient Industrial Control in Digital-Twin Simulation",
+      "url": "https://usail-hkust.github.io/aidatasci/accepted-papers.html",
+      "venueTag": "KDD Workshop(AIDataSci)",
+      "venue": "",
+      "authors": "",
+      "role": 6,
+      "tags": [],
+      "line": 117
+    },
+    {
+      "year": 2025,
+      "title": "A Comparative Study of Customized Algorithms for Anomaly Detection in Industry-Specific Power Data",
+      "venueTag": "Energies",
+      "venue": "",
+      "authors": "",
+      "role": 6,
+      "tags": [
+        "SCIE"
+      ],
+      "line": 120
+    },
+    {
+      "year": 2025,
+      "title": "비마르코프 노이즈를 활용한 PPO 기반 양자 배터리 충전 프로토콜 최적화",
+      "venueTag": "KICS",
+      "venue": "",
+      "authors": "",
+      "role": 3,
+      "tags": [],
+      "line": 121
+    },
+    {
+      "year": 2025,
+      "title": "DBA K-Means 군집화 알고리즘 기반 화공산업 전력 사용량 이상치 탐지",
+      "venueTag": "KICS",
+      "venue": "",
+      "authors": "",
+      "role": 2,
+      "tags": [],
+      "line": 122
+    }
+  ],
+  "patents": [
+    {
+      "year": 2026,
+      "title": "커리큘럼 강화학습을 이용한 양자 배터리의 강건한 충전 시스템",
+      "number": "10-3019388",
+      "date": "2026.09.09",
+      "application": "10-2025-0162492",
+      "holder": "국립한밭대학교 산학협력단",
+      "share": 15,
+      "inventors": "이상금, 박범도, 장현석, 박준성, 허태욱, 정훈",
+      "line": 128
+    }
+  ],
+  "activities": [
+    {
+      "period": "2026.03.27 ~ 05.27",
+      "title": "2026 ABC 프로젝트 멘토링",
+      "detail": "양자 오류 정정(QEC) AI 가속기를 위한 RTL 기반 SoC 설계 및 검증",
+      "org": "유클리드 소프트",
+      "line": 137
+    },
+    {
+      "period": "2026.02.05",
+      "title": "한국통신학회 동계 아이디어 경진대회",
+      "detail": "실시간 네트워크 상태를 인지·최적화하는 통신 자율 Agentic AI 서비스",
+      "org": "용평리조트",
+      "line": 138
+    },
+    {
+      "period": "2025.06.30 ~ 07.11",
+      "title": "기업 인턴십",
+      "detail": "자율주행 로봇 시뮬레이션 및 경로 최적화 (Gazebo)",
+      "org": "(주) 아군",
+      "url": "https://argoon.net",
+      "line": 139
+    },
+    {
+      "period": "2025.05.20 ~ 06.30",
+      "title": "ABC 프로젝트 멘토링",
+      "detail": "산업 전력 소비량 이상치 검출 및 최적화",
+      "org": "유클리드 소프트",
+      "url": "https://github.com/beomdo-park/Portfolio/tree/main/2025/0520_0630_ABC_Mentoring",
+      "line": 140
+    },
+    {
+      "period": "2025.05.01 ~ 2026.03.03",
+      "title": "Eco AI Lab 랩장",
+      "detail": "커뮤니케이션 지원, 일정 조율, 행정 업무",
+      "org": "국립한밭대학교 EcoAI Lab",
+      "url": "https://sites.google.com/view/ecoai/introduction",
+      "line": 141
+    },
+    {
+      "period": "2025.04.07 ~ 2025.12.31",
+      "title": "산학협력 프로젝트",
+      "detail": "자율주행 주차로봇 운영 소프트웨어 성능 테스트·최적화",
+      "org": "국립한밭대학교 SW중심대학사업단",
+      "line": 142
+    },
+    {
+      "period": "2025.03.24 ~ 2025.12.31",
+      "title": "소중한 JUMP-UP Labs",
+      "detail": "AI 활용 산업체 전력 사용량 이상치 탐지",
+      "org": "국립한밭대학교 SW중심대학사업단",
+      "line": 143
+    },
+    {
+      "period": "2025.03.04 ~ 06.13",
+      "title": "데이터사이언스 실습조교 (25-1)",
+      "detail": "실습자료 제작 및 질의응답 관리 (이상금 교수님)",
+      "org": "국립한밭대학교 컴퓨터공학과",
+      "line": 144
+    },
+    {
+      "period": "2025.01.16 ~ 01.21",
+      "title": "IROC 2024/25 세계대회",
+      "detail": "대회 진행요원",
+      "org": "부산 벡스코",
+      "url": "https://github.com/beomdo-park/Portfolio/tree/main/2025/0116_0121_IRO",
+      "line": 145
+    }
+  ],
+  "awards": [
+    {
+      "kind": "award",
+      "title": "제18회 국립한밭대학교 산학연협력 Fair PBL 캡스톤디자인 경진대회 최우수상",
+      "detail": "양자 오류 정정을 위한 온디바이스 AI 가속기 SoC 설계 (박범도, 박준성, 장현석 공동)",
+      "date": "2026.11.25",
+      "line": 150
+    },
+    {
+      "kind": "award",
+      "title": "한국통신학회 추계 학부 우수논문 장려상",
+      "detail": "프로그램 진화 기반 정수 Relay-BP의 양자 LDPC 복호 반복 수와 정확도 절충",
+      "date": "2026.11.20",
+      "line": 151
+    },
+    {
+      "kind": "award",
+      "title": "컴퓨터공학과 포트폴리오 경진대회 수상",
+      "detail": "국립한밭대학교",
+      "date": "2026.11",
+      "line": 152
+    },
+    {
+      "kind": "award",
+      "title": "국립한밭대학교 창의적 종합설계 경진대회 장려상",
+      "detail": "QEC 온디바이스 AI 가속기 SoC 설계 (박범도, 박준성, 장현석 공동)",
+      "date": "2026.10.15",
+      "line": 153
+    },
+    {
+      "kind": "competition",
+      "title": "데이콘 제3회 풍력발전량 예측 AI 경진대회",
+      "detail": "리더보드 상위 2% (38위 / 2,195명, private 기준)",
+      "date": "2026.08",
+      "line": 154
+    },
+    {
+      "kind": "award",
+      "title": "한국통신학회 추계 우수논문상 장려상",
+      "detail": "단계적 강화학습 프레임워크를 통한 강건한 양자 배터리 충전",
+      "date": "2025.11",
+      "line": 155
+    },
+    {
+      "kind": "award",
+      "title": "한국통신학회 학부생 캡스톤디자인 경진대회 우수상",
+      "detail": "그래프 신경망 기반 강화학습 양자 배터리 초흡수 이득 활용",
+      "date": "2025.11",
+      "line": 156
+    },
+    {
+      "kind": "award",
+      "title": "컴퓨터공학과 포트폴리오 경진대회 수상",
+      "detail": "국립한밭대학교",
+      "date": "2025.10",
+      "line": 157
+    },
+    {
+      "kind": "certification",
+      "title": "TOPCIT 정기평가 수준 3",
+      "detail": "정보통신기획평가원(IITP)",
+      "date": "2025.11",
+      "line": 158
+    },
+    {
+      "kind": "certification",
+      "title": "데이터분석 준전문가(ADsP)",
+      "detail": "한국데이터산업진흥원",
+      "date": "2025.06",
+      "line": 159
+    }
+  ]
+}

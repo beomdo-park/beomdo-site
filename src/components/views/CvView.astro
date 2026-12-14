@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { PROFILE } from '../../data/profile';
+import { PROFILE, EXPERIENCES, AWARDS } from '../../data/profile';
 import { SITE } from '../../data/site';
 import { PUB_STATS } from '../../data/publications';
 import { getLocalePath, type Locale } from '../../data/i18n';
@@ -60,7 +60,7 @@ const isKo = locale === 'ko';
         {isKo ? '연구 및 개발 경력' : 'Research & Engineering Experience'}
       </h2>
       <ul class="divide-y divide-[var(--border-hairline)]">
-        {PROFILE.experiences.map((exp) => (
+        {EXPERIENCES.map((exp) => (
           <li class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
             <div class="sm:col-span-3 font-mono text-xs text-[var(--text-tertiary)]">{exp.period}</div>
             <div class="sm:col-span-9 space-y-1">
@@ -101,7 +101,7 @@ const isKo = locale === 'ko';
         {isKo ? '수상 · 대회 · 자격' : 'Honors, Competitions & Certifications'}
       </h2>
       <ul class="divide-y divide-[var(--border-hairline)]">
-        {PROFILE.awards.map((aw) => (
+        {AWARDS.map((aw) => (
           <li class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
             <span class="sm:col-span-2 font-mono text-xs tabular-nums text-[var(--text-tertiary)]">{aw.date}</span>
             <div class="sm:col-span-10">

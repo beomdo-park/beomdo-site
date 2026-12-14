@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/gif-frames.mjs && astro dev",
-    "build": "node scripts/gif-frames.mjs && astro build && npx pagefind --site dist",
+    "build": "node scripts/gif-frames.mjs && node scripts/readme-sync.mjs && astro build && npx pagefind --site dist",
+    "readme:sync": "node scripts/readme-sync.mjs --fetch",
     "preview": "wrangler dev",
     "deploy": "pnpm check && pnpm build && wrangler deploy",
     "ship": "pnpm deploy && git push",

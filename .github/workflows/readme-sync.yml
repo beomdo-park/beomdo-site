@@ -1,0 +1,61 @@
+name: Sync profile README
+
+# Every 10 minutes, download the GitHub profile README (beomdo-park/beomdo-park).
+# If it changed and still parses, check and build the site, then commit the snapshot to main.
+# That push makes Cloudflare Workers Builds deploy the site. A README that fails to parse or
+# build is never committed, so the live site keeps the last good version.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download and parse the README
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/readme-sync.mjs --fetch
+          if git diff --quiet -- src/data/readme; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: pnpm/action-setup@v4
+        if: steps.sync.outputs.changed == 'true'
+        with:
+          version: 10
+
+      - name: Check and build with the new data
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm build
+
+      - name: Commit the snapshot
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/readme
+          git commit -m "chore(data): sync profile README"
+          git pull --rebase
+          git push
