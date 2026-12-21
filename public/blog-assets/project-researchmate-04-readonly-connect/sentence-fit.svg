@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="300" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 200 
+L 720 200 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 115.625 172 
+L 619.2 172 
+L 619.2 12 
+L 115.625 12 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 115.625 172 
+L 115.625 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_1">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="115.625" y="187.272344" transform="rotate(-0 115.625 187.272344)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <path d="M 187.564286 172 
+L 187.564286 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_2">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="187.564286" y="187.272344" transform="rotate(-0 187.564286 187.272344)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <path d="M 259.503571 172 
+L 259.503571 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_3">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="259.503571" y="187.272344" transform="rotate(-0 259.503571 187.272344)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <path d="M 331.442857 172 
+L 331.442857 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_4">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="331.442857" y="187.272344" transform="rotate(-0 331.442857 187.272344)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <path d="M 403.382143 172 
+L 403.382143 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_5">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="403.382143" y="187.272344" transform="rotate(-0 403.382143 187.272344)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <path d="M 475.321429 172 
+L 475.321429 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_6">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="475.321429" y="187.272344" transform="rotate(-0 475.321429 187.272344)">10</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <path d="M 547.260714 172 
+L 547.260714 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_7">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="547.260714" y="187.272344" transform="rotate(-0 547.260714 187.272344)">12</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <path d="M 619.2 172 
+L 619.2 12 
+" clip-path="url(#p393cae2726)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+     </g>
+     <g id="text_8">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: middle" x="619.2" y="187.272344" transform="rotate(-0 619.2 187.272344)">14</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="text_9">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: end" x="108.625" y="35.530111" transform="rotate(-0 108.625 35.530111)">템플릿에 꼭 맞음</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="text_10">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: end" x="108.625" y="75.934152" transform="rotate(-0 108.625 75.934152)">비율을 말하는 문장</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="text_11">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: end" x="108.625" y="116.338192" transform="rotate(-0 108.625 116.338192)">하한이나 상한과 비교</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="text_12">
+      <text style="fill: #666666; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: end" x="108.625" y="156.742232" transform="rotate(-0 108.625 156.742232)">맞지 않음</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 115.625 172 
+L 115.625 12 
+" style="fill: none; stroke: #c2c2c2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 115.625 19.272727 
+L 547.260714 19.272727 
+L 547.260714 43.515152 
+L 115.625 43.515152 
+z
+" clip-path="url(#p393cae2726)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 115.625 59.676768 
+L 187.564286 59.676768 
+L 187.564286 83.919192 
+L 115.625 83.919192 
+z
+" clip-path="url(#p393cae2726)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 115.625 100.080808 
+L 295.473214 100.080808 
+L 295.473214 124.323232 
+L 115.625 124.323232 
+z
+" clip-path="url(#p393cae2726)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 115.625 140.484848 
+L 259.503571 140.484848 
+L 259.503571 164.727273 
+L 115.625 164.727273 
+z
+" clip-path="url(#p393cae2726)" style="fill: #257de0"/>
+   </g>
+   <g id="text_13">
+    <text style="fill: #191919; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: start" x="551.260714" y="34.452455" transform="rotate(-0 551.260714 34.452455)">12</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #191919; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: start" x="191.564286" y="74.856495" transform="rotate(-0 191.564286 74.856495)">2</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #191919; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: start" x="299.473214" y="115.260536" transform="rotate(-0 299.473214 115.260536)">5</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #191919; font: 11px Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-anchor: start" x="263.503571" y="155.664576" transform="rotate(-0 263.503571 155.664576)">4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p393cae2726">
+   <rect x="115.625" y="12" width="503.575" height="160"/>
+  </clipPath>
+ </defs>
+</svg>
